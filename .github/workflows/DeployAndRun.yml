@@ -2,7 +2,10 @@ name: Deploy and Run
 env:
   REPO_NAME: ${{ github.event.repository.name }}
 on:
-  workflow_dispatch:
+  push:
+    tags:
+      - '*'
+      
 permissions:
   id-token: write
   contents: read
